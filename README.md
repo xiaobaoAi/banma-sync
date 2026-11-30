@@ -4,7 +4,7 @@
 
 本仓库为该 GPL 项目的**修改版源码**，由**中科云创 / 销豹**维护。仅做品牌化与入口替换（名称、图标、GitHub 地址、官网、反馈、更新日志、API 白名单、版本检查源），**不改动任何同步/适配器功能代码**。
 
-- 品牌扩展下载：https://sync.zhongke.co/downloads/banma-sync-extension-2.0.9.2.zip
+- 品牌扩展下载：https://sync.zhongke.co/downloads/banma-sync-extension-2.0.9.3.zip
 - 在线安装与说明：https://sync.zhongke.co/
 - 问题反馈：https://sync.zhongke.co/feedback
 
