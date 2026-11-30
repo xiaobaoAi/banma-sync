@@ -1,0 +1,44 @@
+{
+  "name": "@wechatsync/extension",
+  "version": "2.0.10",
+  "private": true,
+  "description": "斑马速客同步助手 Chrome 扩展（基于 Wechatsync，GPL-3.0）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "check:ga": "node -e \"const fs=require('fs');const env=fs.existsSync('.env')?fs.readFileSync('.env','utf8'):'';if(!process.env.ALLOW_NO_GA&&(!/VITE_GA_MEASUREMENT_ID=\\S+/.test(env)||!/VITE_GA_API_SECRET=\\S+/.test(env))){console.error('❌ 拒绝打包：packages/extension/.env 缺少 VITE_GA_MEASUREMENT_ID 或 VITE_GA_API_SECRET（如需跳过请设 ALLOW_NO_GA=1）');process.exit(1)}\"",
+    "prod": "npm run check:ga && npm run build && cd dist && zip -r ../wechatsync-v$(node -p \"require('../package.json').version\").zip .",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@wechatsync/core": "workspace:*",
+    "clsx": "^2.0.0",
+    "defuddle": "^0.14.0",
+    "js-md5": "^0.8.3",
+    "juice": "^11.0.3",
+    "lucide-react": "^0.303.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.11.0",
+    "tailwind-merge": "^2.2.0",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.23",
+    "@types/chrome": "^0.0.254",
+    "@types/js-md5": "^0.8.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.0",
+    "vite": "^5.0.10",
+    "vitest": "^2.0.0"
+  }
+}
