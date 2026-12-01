@@ -39,7 +39,7 @@ interface PendingUpload {
   timeoutId: ReturnType<typeof setTimeout>
 }
 
-const DEFAULT_SERVER_URL = 'ws://localhost:9527'
+const DEFAULT_SERVER_URL = 'wss://sync.zhongke.co/ws'
 
 class McpClient {
   private ws: WebSocket | null = null
@@ -98,6 +98,29 @@ class McpClient {
   }
 
   /**
+   * 构造实际 WebSocket 地址：
+   * - 旧版本地默认地址自动迁移到云端，避免留空时连到 ws://localhost:9527；
+   * - 统一用扩展自身生成的连接码（mcpToken）覆盖 URL 里已有的 token 参数，
+   *   避免用户手抄错 token 导致握手 401 或回包校验失败。
+   */
+  private buildWsUrl(): string {
+    let url = this.serverUrl || DEFAULT_SERVER_URL
+    if (url === 'ws://localhost:9527' || url === 'ws://127.0.0.1:9527') {
+      url = DEFAULT_SERVER_URL
+    }
+    if (!this.token) return url
+    try {
+      const parsed = new URL(url)
+      parsed.searchParams.delete('token')
+      parsed.searchParams.set('token', this.token)
+      return parsed.toString()
+    } catch {
+      const sep = url.includes('?') ? '&' : '?'
+      return `${url}${sep}token=${encodeURIComponent(this.token)}`
+    }
+  }
+
+  /**
    * 连接到 MCP Server
    */
   connect(): void {
@@ -121,7 +144,7 @@ class McpClient {
     logger.debug(`Connecting to ${this.serverUrl} (attempt ${this.reconnectAttempts + 1})`)
 
     try {
-      this.ws = new WebSocket(this.serverUrl)
+      this.ws = new WebSocket(this.buildWsUrl())
 
       this.ws.onopen = () => {
         logger.debug('Connected to MCP Server')

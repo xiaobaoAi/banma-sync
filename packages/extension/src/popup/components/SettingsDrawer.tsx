@@ -377,12 +377,12 @@ export function SettingsDrawer({ open, onClose }: SettingsDrawerProps) {
                       </div>
                     )}
                     <div className="p-2 bg-muted/50 rounded text-xs">
-                      <p className="text-muted-foreground mb-1">服务器地址 (留空使用本地默认):</p>
+                      <p className="text-muted-foreground mb-1">服务器地址（默认云端，一般无需修改）：</p>
                       <input
                         type="text"
                         value={serverUrlInput}
                         onChange={(e) => handleServerUrlChange(e.target.value)}
-                        placeholder="ws://localhost:9527"
+                        placeholder="wss://sync.zhongke.co/ws"
                         className="w-full bg-background p-1.5 rounded border border-border text-xs font-mono focus:outline-none focus:ring-1 focus:ring-primary"
                       />
                     </div>

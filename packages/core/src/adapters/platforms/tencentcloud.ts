@@ -58,8 +58,14 @@ function buildPlainText(markdown: string): string {
     .trim()
 }
 
+/**
+ * 用官方编辑器约定的社区标记包裹 Markdown 内容。
+ * 站点以 /<!--markdown-->\n([\s\S]*?)\n<!--\/markdown-->/ 识别 Markdown 草稿，
+ * 服务端据此记录 contentType=markdown：打开草稿直接进入 Markdown 编辑器，
+ * 且优先于账号的编辑器偏好（editMode），不会落入富文本模式显示成纯文本。
+ */
 function wrapMarkdownContent(markdown: string): string {
-  return `\n${markdown}\n`
+  return `<!--markdown-->\n${markdown}\n<!--/markdown-->`
 }
 
 function authFromSessionJson(raw: unknown): AuthResult | null {
