@@ -5,11 +5,11 @@
 本仓库为该 GPL 项目的**修改版源码**，由**中科云创 / 销豹**维护。改动分两类，全部在 [BRANDING.patch](BRANDING.patch) 中逐行可查：
 
 1. **品牌化与入口替换**：名称、图标、GitHub 地址、官网、反馈、更新日志、API 白名单、版本检查源；
-2. **平台清单对齐**：新增阿里云开发者社区适配器，把上游笼统的「Markdown 压缩包」拆为 Hexo / Hugo 两个独立文件包适配器（与官网 33 项平台口径一致）。
+2. **平台清单对齐**：新增阿里云开发者社区、腾讯云开发者社区适配器，把上游笼统的「Markdown 压缩包」拆为 Hexo / Hugo 两个独立文件包适配器（与官网 34 项平台口径一致）。
 
 其余同步逻辑沿用上游，未做改写。
 
-- 品牌扩展下载：https://sync.zhongke.co/downloads/banma-sync-extension-2.0.9.4.zip
+- 品牌扩展下载：https://sync.zhongke.co/downloads/banma-sync-extension-2.0.9.5.zip
 - 在线安装与说明：https://sync.zhongke.co/
 - 问题反馈：https://sync.zhongke.co/feedback
 

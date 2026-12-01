@@ -2,7 +2,7 @@
 
 > 用途：开发者后台逐项复制填写。所有文案与扩展实际行为一致，可公开核实。
 > 隐私政策地址：<https://sync.zhongke.co/privacy>
-> 准备好后提交包：`banma-sync-extension-2.0.9.4.zip`（见 `web/downloads/`）
+> 准备好后提交包：`banma-sync-extension-2.0.9.5.zip`（见 `web/downloads/`）
 
 ---
 
@@ -11,7 +11,7 @@
 | 字段 | 填写内容 |
 |---|---|
 | 名称 Name | 斑马速客同步助手 |
-| 简短描述 Short description（≤132 字符） | 一键把文章同步到微信公众号、知乎、CSDN 等 33 个平台的草稿箱；默认存草稿，账号只留在你的浏览器。 |
+| 简短描述 Short description（≤132 字符） | 一键把文章同步到微信公众号、知乎、CSDN 等 34 个平台的草稿箱；默认存草稿，账号只留在你的浏览器。 |
 | 类别 Category | Productivity（生产力） |
 | 语言 Languages | 简体中文 |
 | 隐私政策 URL | https://sync.zhongke.co/privacy |
@@ -24,7 +24,7 @@
 斑马速客同步助手是一款帮助内容创作者把一篇文章分发到多个平台的浏览器扩展。
 
 【它能做什么】
-· 覆盖微信公众号、知乎、CSDN、掘金、B站、小红书、博客园、WordPress 等 33 个平台与自建站点
+· 覆盖微信公众号、知乎、CSDN、掘金、B站、小红书、博客园、WordPress 等 34 个平台与自建站点
 · 在浏览器里完成同步，无需向任何第三方提交平台账号密码
 · 默认把文章存入各平台草稿箱，由你核对后再发布
 · 逐平台记录同步结果，失败的可以单独重试
@@ -108,7 +108,7 @@
 
 ### 10. `http://*/*`, `https://*/*` 中的全站访问（若后台单独列出 host permissions）
 
-**中文**：这是为了支持 33 个不同域名的平台而必需的。实际访问范围限于用户在界面中勾选的平台，且只在用户点击同步后发生。我们不会访问其他网站，也不会把访问结果用于广告或分析。
+**中文**：这是为了支持 34 个不同域名的平台而必需的。实际访问范围限于用户在界面中勾选的平台，且只在用户点击同步后发生。我们不会访问其他网站，也不会把访问结果用于广告或分析。
 
 **English**: Broad host access is required to support 33 different platform domains. In practice, only platforms explicitly selected by the user are accessed, and only after the user starts a sync. No other sites are visited and no data is used for advertising or analytics.
 
@@ -140,7 +140,7 @@
 | 审核可能关注 | 应答 |
 |---|---|
 | 与上游 WechatSync 重复 | 本扩展由中科云创维护，使用自有连接码桥接、多用户多槽位隔离、自有官网与反馈服务；目标用户与发布主体不同，非同一开发者的重复提交。源码与改动按 GPL-3.0 公开：https://github.com/xiaobaoAi/banma-sync |
-| 全站访问权限过宽 | 33 个平台分布在不同域名，无法逐个硬编码；实际访问限于用户勾选的平台且仅在用户发起同步后发生。 |
+| 全站访问权限过宽 | 34 个平台分布在不同域名，无法逐个硬编码；实际访问限于用户勾选的平台且仅在用户发起同步后发生。 |
 | 远程配置是否执行远程代码 | 扩展只从自有域名拉取一个静态 JSON（`{"banners":[]}`），不执行远程脚本；不含 `eval` 或远程代码加载。 |
 | 默认直接发布 | 不存在。服务端拦截 `direct=true`，所有同步默认只存草稿，由用户人工核对后发布。 |
 | 隐私政策 | 已提供可公开访问的 https://sync.zhongke.co/privacy ，逐条对应权限说明。 |
@@ -150,7 +150,7 @@
 
 ## 六、提交前核对清单
 
-- [ ] 上传 `banma-sync-extension-2.0.9.4.zip`
+- [ ] 上传 `banma-sync-extension-2.0.9.5.zip`
 - [ ] 填写隐私政策 URL
 - [ ] 逐条填写 10 项权限用途说明
 - [ ] 上传图标与两张截图
