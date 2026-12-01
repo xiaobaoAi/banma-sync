@@ -42,6 +42,8 @@ import {
   SegmentfaultAdapter,
   CnblogsAdapter,
   ZipDownloadAdapter,
+  HexoAdapter,
+  HugoAdapter,
   EastmoneyAdapter,
   AliyunAdapter,
 } from '@wechatsync/core'
@@ -96,7 +98,8 @@ const ADAPTER_CLASSES: AdapterConstructor[] = [
   OschinaAdapter,
   SegmentfaultAdapter,
   CnblogsAdapter,
-  ZipDownloadAdapter,
+  HexoAdapter,
+  HugoAdapter,
   EastmoneyAdapter,
   AliyunAdapter,
   ...getPrivateAdapters(),

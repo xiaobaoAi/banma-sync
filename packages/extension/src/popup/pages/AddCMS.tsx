@@ -12,6 +12,17 @@ interface CMSOption {
   icon: string
 }
 
+// 与官网 33 项平台清单里的「自建站点与文件」组保持一致。
+// MetaWeblog API 作为通用协议保留在高级选项，不单独计入平台数。
+const fileOptions: CMSOption[] = [
+  {
+    id: 'metaweblog',
+    name: 'MetaWeblog API',
+    description: '通用博客接口协议（博客园等）',
+    icon: 'https://www.cnblogs.com/favicon.ico',
+  },
+]
+
 const cmsOptions: CMSOption[] = [
   {
     id: 'wordpress',
@@ -24,12 +35,6 @@ const cmsOptions: CMSOption[] = [
     name: 'Typecho',
     description: '支持 XML-RPC 接口',
     icon: '/assets/typecho.ico',
-  },
-  {
-    id: 'metaweblog',
-    name: 'MetaWeblog API',
-    description: '通用博客接口协议（博客园等）',
-    icon: 'https://www.cnblogs.com/favicon.ico',
   },
 ]
 
@@ -136,13 +141,45 @@ export function AddCMSPage() {
           <div>
             <h2 className="text-lg font-semibold mb-1">自建站点</h2>
             <p className="text-xs text-muted-foreground mb-3">
-              添加你的博客系统
+              添加你的博客系统；Hexo / Hugo 在同步时生成 Markdown 文件包
             </p>
 
             <div className="space-y-2">
               {cmsOptions.map(cms => (
                 <button
                   key={cms.id}
+                  onClick={() => handleSelectCMS(cms.id)}
+                  className="w-full flex items-center gap-3 p-3 rounded-lg border hover:border-primary transition-colors text-left"
+                >
+                  <img
+                    src={cms.icon}
+                    alt={cms.name}
+                    className="w-8 h-8 rounded"
+                    onError={e => {
+                      (e.target as HTMLImageElement).src = '/assets/icon-48.png'
+                    }}
+                  />
+                  <div className="flex-1">
+                    <div className="font-medium text-sm">{cms.name}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {cms.description}
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 文件包与高级协议 */}
+          <div>
+            <h2 className="text-lg font-semibold mb-1">文件包与高级协议</h2>
+            <p className="text-xs text-muted-foreground mb-3">
+              Hexo / Hugo 生成 Markdown 压缩包；MetaWeblog 用于通用博客接口
+            </p>
+            <div className="space-y-2">
+              {fileOptions.map(cms => (
+                <button
+                  key={'file-' + cms.id}
                   onClick={() => handleSelectCMS(cms.id)}
                   className="w-full flex items-center gap-3 p-3 rounded-lg border hover:border-primary transition-colors text-left"
                 >
@@ -181,9 +218,9 @@ export function AddCMSPage() {
                 {thirdPartyPlatforms.map(platform => (
                   <button
                     key={platform.id}
-                    onClick={() => chrome.tabs.create({ url: platform.homepage })}
+                    onClick={() => platform.homepage && chrome.tabs.create({ url: platform.homepage })}
                     className="flex flex-col items-center gap-1 p-2 rounded-lg hover:bg-muted transition-colors"
-                    title={`前往 ${platform.name} 登录`}
+                    title={platform.homepage ? `前往 ${platform.name} 登录` : '生成 Markdown 文件包'}
                   >
                     <img
                       src={platform.icon}
